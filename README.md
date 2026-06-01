@@ -38,6 +38,7 @@
     Your browser does not support the video tag.
   </video>
 </p>
+<a href="https://github.com/user-attachments/assets/b327d985-9365-48e1-aa5e-b44fb4bcbf16">Fallback link ↗</a>
 
 ---
 
@@ -48,7 +49,7 @@
     Your browser does not support the video tag.
   </video>
 </p>
-
+<a href="https://github.com/user-attachments/assets/59fd4998-4277-430d-9b5e-88ebc91560d0">Fallback link ↗</a>
 
 ---
 
