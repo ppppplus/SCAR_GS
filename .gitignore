@@ -40,6 +40,9 @@ submodules/segment-anything-2/demo/frontend/node_modules/
 # VSCode
 .vscode/
 .history/
+.claude/
+.codex/
+.agents/
 
 # =====================
 # Python
@@ -95,6 +98,7 @@ raw_data/
 tmp/
 temp/
 download/
+docs/
 
 # =====================
 # C++ / Build files (if present)

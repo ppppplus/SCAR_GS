@@ -2,7 +2,7 @@
 
 [![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/) [![PyTorch 2.0+](https://img.shields.io/badge/pytorch-2.0+-red.svg)](https://pytorch.org/) [![CUDA 11.8+](https://img.shields.io/badge/cuda-11.8+-green.svg)](https://developer.nvidia.com/cuda-downloads) [![License](https://img.shields.io/badge/license-Research-orange.svg)](LICENSE.md)
 
-**[🎥 Full Video](https://drive.google.com/file/d/10eAkIMuoavkwvtk4u2Q4sOQcA3dA6xQM/view?usp=sharing)** | **[📊 Dataset](https://drive.google.com/drive/folders/1LlVTydEwq-NpfUyoEiJO-n-GjXohCrZD?usp=sharing)** | **[📄 Paper (Coming Soon)](#)**
+**[🎥 Full Video](https://drive.google.com/file/d/1fuGGJUVn52BiiYLA9U2N23euNnWVsUAN/view?usp=sharing)** | **[📊 Dataset](https://drive.google.com/drive/folders/1LlVTydEwq-NpfUyoEiJO-n-GjXohCrZD?usp=sharing)** | **[📄 Paper (Coming Soon)](#)**
 
 **SCAR-GS** is a novel framework for reconstructing and animating articulated objects from RGB-D sequences using 3D Gaussian Splatting. Our method automatically discovers articulated joints, learns per-Gaussian mobility, and generates photorealistic animations with dual quaternion-based articulation.
 
@@ -32,9 +32,9 @@
 ---
 
 ### 3. Real-World Modeling
-**Description:** Robust reconstruction using real sensor data (RGB-D/LiDAR) capturing complex articulated objects in the wild.
+**Description:** Robust reconstruction using iPhone-captured posed RGB-D data of articulated objects in the wild.
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/55425cde-f360-47c6-a057-4b9373db6c16" width="100%" controls muted>
+  <video src="https://github.com/user-attachments/assets/b327d985-9365-48e1-aa5e-b44fb4bcbf16" width="100%" controls muted>
     Your browser does not support the video tag.
   </video>
 </p>
@@ -44,10 +44,11 @@
 ### 4. Real-World Operation
 **Description:** Final deployment on physical hardware, demonstrating real-time response and operational stability.
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/bec02b5e-2e3f-4113-aa5a-23d3551a51fd" width="100%" controls muted>
+  <video src="https://github.com/user-attachments/assets/59fd4998-4277-430d-9b5e-88ebc91560d0" width="100%" controls muted>
     Your browser does not support the video tag.
   </video>
 </p>
+
 
 ---
 
@@ -87,6 +88,18 @@ We decompose the complex joint optimization into three progressive stages:
 | ArticulatedGS | **29.35** | 0.9093 | 0.1680 |
 | Splart | 27.07 | 0.8749 | 0.1559 |
 | **SCAR-GS (Ours)** | 27.17 | **0.9273** | **0.0987** |
+
+### Ablation Study
+
+| Variants | VRAM ↓ | $E_{ang}$ ↓ | $CD_s$ ↓ | $CD_m$ ↓ |
+|----------|--------|-------------|----------|----------|
+| − VLM | 14.4 | 28.45 | 4.79 | 32.30 |
+| − Compression | OOM | − | − | − |
+| − Codebook | 14.4 | 1.80 | 3.06 | 6.71 |
+| − Cross-Aug | 14.4 | 15.20 | 4.68 | 9.42 |
+| **SCAR-GS (Full)** | **14.4** | **0.51** | **2.18** | **2.37** |
+
+<sup>* VRAM in GB; $E_{ang}$ in DEG; $CD_s$ and $CD_m$ in 10⁻² m.</sup>
 
 ---
 
