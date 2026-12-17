@@ -108,52 +108,68 @@ We decompose the complex joint optimization into three progressive stages:
 
 ### Installation
 
+Use Linux with Python 3.11, PyTorch 2.7.1 and a CUDA 12.6 toolkit. Make sure `nvcc` is on `PATH` and install a C++ compiler and `ffmpeg` with libx264 support.
+
 ```bash
-# Clone repository
-git clone https://github.com/yourusername/SCAR-GS.git
-cd SCAR-GS
+git clone https://github.com/ppppplus/SCAR_GS.git
+cd SCAR_GS
+python3.11 -m venv .venv
+source .venv/bin/activate
+python -m pip install torch==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu126
+python -m pip install 'numpy<2' scipy Pillow PyYAML opencv-python-headless==4.11.0.86 ninja \
+    gsplat==1.4.0 transformers==4.51.3 sentencepiece open-clip-torch==3.3.0 \
+    'imageio[ffmpeg]' torchmetrics==1.4.3 accelerate kornia==0.7.3 kornia-rs==0.1.9 pytest
+python -m pip install --no-build-isolation ./submodules/segment-anything-2
+mkdir -p checkpoints
+git clone https://github.com/kaist-ami/Dr-Splat.git checkpoints/Dr-Splat
+git -C checkpoints/Dr-Splat checkout 764f608fcdaff213f11c027749eb637cc23aeb8a
+python -m pip install --no-build-isolation ./checkpoints/Dr-Splat/submodules/langsplat-rasterization
+python scripts/download_models.py
 
-# Install dependencies
-pip install -r requirements.txt
-
-# Install submodules
-cd submodules/diff-gaussian-rasterization
-pip install -e .
-cd ../simple_knn
-pip install -e .
-
-# Install SAM2 (for segmentation)
-cd ../segment-anything-2
-pip install -e .
+export PYTHONPATH="$PWD/src:$PWD/experiment"
+export TORCH_EXTENSIONS_DIR="$PWD/.cache/torch_extensions"
+export MAX_JOBS=4
+export OPENBLAS_NUM_THREADS=1
+export CUDA_VISIBLE_DEVICES=0
 ```
+
+The download script puts SAM 2.1 Hiera Small, SigLIP 2 Base and the LoFTR indoor checkpoint in `.cache/models/`. The OpenCLIP ViT-B/16 weights go in `checkpoints/`. Kornia runs LoFTR when neighboring motion candidates require material correspondences. You can override the LoFTR checkpoint, Dr-Splat checkout and OpenCLIP weights with `SCARGS_LOFTR_WEIGHTS`, `SCARGS_DR_SPLAT` and `SCARGS_OPENCLIP_WEIGHTS`. Set SAM and SigLIP checkpoint paths in `configs/paper_strict_set3_all.yaml`.
 
 ### Data Preparation
 
-```
-dataset/
-└── scene_name/
-    ├── start/
-    │   ├── images/          # RGB images
-    │   ├── depth/           # Depth maps
-    │   ├── id_masks/        # Instance masks (from SAM2)
-    │   ├── siglip2_feat/    # Semantic features
-    │   └── transforms_train.json  # Camera poses
-    └── end/
-        └── ... (same structure)
-```
+Put the common initial state in `../dataset/init/` and the target states in `../dataset/set1/{fridge,cabinet,oven,all}/`, `../dataset/set2/all/` and `../dataset/set3/all/`. Set `SCARGS_DATASET` or pass `--dataset` to `run_unified.py` for a different dataset root.
 
-### Training Pipeline
+Each state contains `transforms_train.json` with `camera_angle_x`, `camera_angle_y` and a `frames` array. Each frame specifies an RGB `file_path` and an OpenGL camera-to-world `transform_matrix` in meters. Put its axial depth image in `depth/<RGB-stem>.png` in millimeters. The pipeline builds semantic features from the training images. Benchmark evaluation reads the supplied `gt/` annotations after the predictions are locked.
+
+### One Input
 
 ```bash
-# Step 1: Train base model on start state
-python train.py --config configs/scene_name/train.yaml
+python experiment/run_unified.py fridge --output-root outputs/single --stop-after physical
+python experiment/accept_plane_consolidation.py predict --output-root outputs/single --scene fridge
+python experiment/evaluate_unified.py --output-root outputs/single --scene fridge
+```
 
-# Step 2: Detect changes and initialize articulation
-python render_end.py --config configs/scene_name/render_end.yaml
-python catch_changes.py --config configs/scene_name/catch.yaml
+Run the same training command with the same options to resume from a saved checkpoint. You can stop after an earlier stage, for example `--stop-after reference`, then rerun with `--stop-after physical`.
 
-# Step 3: Train articulated model
-python train_cargs.py --config configs/scene_name/train_cargs.yaml
+### Six-Input Benchmark
+
+```bash
+(
+set -e
+for scene in fridge cabinet oven all set2_all set3_all; do
+    python experiment/run_unified.py "$scene" --output-root outputs/unified --stop-after physical
+done
+python experiment/accept_plane_consolidation.py predict --output-root outputs/unified
+python experiment/evaluate_unified.py --output-root outputs/unified
+)
+```
+
+The prediction step measures plane evidence from the training RGB-D views and writes the consolidated predictions under `outputs/unified/predictions/`. The six-input lock is `outputs/unified/predictions.json`. The evaluation command verifies the lock, runs joint and held-out rendering checks, then writes `outputs/unified/MATRIX.json`. The single-scene commands use `predictions_fridge.json` and `MATRIX_fridge.json` in their output root. The final prediction for each scene is in `predictions/<scene>_unified/physical/export/estimated_joints.json` relative to that root.
+
+### Tests
+
+```bash
+PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=src:experiment python -m pytest -q
 ```
 
 ---

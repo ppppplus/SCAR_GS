@@ -118,3 +118,17 @@ Makefile
 *.gif
 *.mp4
 *.avi
+
+# Local credentials, agent configuration, and model weights
+.env
+.env.*
+!.env.example
+secrets.json
+credentials.json
+*.pem
+*.key
+id_rsa
+id_ed25519
+.opencode/
+.orca/
+*.safetensors

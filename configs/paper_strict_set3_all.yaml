@@ -1,0 +1,25 @@
+dataset: ../dataset
+initial: init
+target: set3/all
+output: outputs/paper_strict_set3_all
+cache: cache/paper_strict_set3_all
+mode: paper
+device: cuda:0
+siglip_model: .cache/models/siglip2-base-patch16-224
+vlm_model: gemini-2.5-flash
+implementation: paper_strict
+candidate_mode: object_semantic
+geometry_lr: 0.0005
+axis_steps: 1000
+vlm_similarity: 0.1
+semantic_similarity: 0.8
+checkpoint_every: 500
+stages:
+  reconstruct: 5000
+  reference: 5000
+  mobility: 1500
+  joint_refine: 3000
+mobility_threshold: 0.1
+static_threshold: 0.1
+
+sam_checkpoint: .cache/models/sam2.1_hiera_small.pt
