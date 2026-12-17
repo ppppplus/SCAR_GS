@@ -14,7 +14,7 @@
 ### 1. Full System Demo
 **Description:** A comprehensive showcase of the end-to-end pipeline, including automated reconstruction and seamless animation.
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/e7370a21-5c2a-4cfd-886a-fda3218838da" width="100%" controls muted>
+  <video src="https://github.com/user-attachments/assets/c607c958-a724-4760-b0e3-b442b28e8e43" width="100%" controls muted>
     Your browser does not support the video tag.
   </video>
 </p>
@@ -24,7 +24,7 @@
 ### 2. Simulation Modeling
 **Description:** High-fidelity articulated object modeling and reconstruction within a controlled simulation environment.
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/0005878d-892b-48d7-ac30-7da6905b3faf" width="100%" controls muted>
+  <video src="https://github.com/user-attachments/assets/11c68521-b5e9-4428-8336-9e4a7d401410" width="100%" controls muted>
     Your browser does not support the video tag.
   </video>
 </p>
@@ -34,22 +34,22 @@
 ### 3. Real-World Modeling
 **Description:** Robust reconstruction using iPhone-captured posed RGB-D data of articulated objects in the wild.
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/b327d985-9365-48e1-aa5e-b44fb4bcbf16" width="100%" controls muted>
+  <video src="https://github.com/user-attachments/assets/466dc9db-3809-4a2f-b786-5b2293c250bf" width="100%" controls muted>
     Your browser does not support the video tag.
   </video>
 </p>
-<a href="https://github.com/user-attachments/assets/b327d985-9365-48e1-aa5e-b44fb4bcbf16">Fallback link ↗</a>
+<a href="https://github.com/user-attachments/assets/466dc9db-3809-4a2f-b786-5b2293c250bf">Fallback link ↗</a>
 
 ---
 
 ### 4. Real-World Operation
 **Description:** Final deployment on physical hardware, demonstrating real-time response and operational stability.
 <p align="center">
-  <video src="https://github.com/user-attachments/assets/59fd4998-4277-430d-9b5e-88ebc91560d0" width="100%" controls muted>
+  <video src="https://github.com/user-attachments/assets/6c7b374b-fed3-4fe9-9884-792af57138ad" width="100%" controls muted>
     Your browser does not support the video tag.
   </video>
 </p>
-<a href="https://github.com/user-attachments/assets/59fd4998-4277-430d-9b5e-88ebc91560d0">Fallback link ↗</a>
+<a href="https://github.com/user-attachments/assets/6c7b374b-fed3-4fe9-9884-792af57138ad">Fallback link ↗</a>
 
 ---
 
